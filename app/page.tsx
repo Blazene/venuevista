@@ -9,6 +9,9 @@ import Categories from "@/components/Categories";
 import Featured from "@/components/Featured";
 import Explore from "@/components/Explore";
 import VenueDrawer from "@/components/VenueDrawer";
+import { CompareProvider } from "@/components/CompareProvider";
+import CompareBar from "@/components/CompareBar";
+import CompareSheet from "@/components/CompareSheet";
 
 export const dynamic = "force-dynamic";
 
@@ -37,7 +40,7 @@ export default async function Home() {
   const all = await getVenues();
 
   return (
-    <>
+    <CompareProvider>
       <SmoothScroll />
       <Navbar />
       <main>
@@ -50,6 +53,8 @@ export default async function Home() {
         <Soon id="enquire" title="Enquire" />
       </main>
       <VenueDrawer venues={all} />
-    </>
+      <CompareBar venues={all} />
+      <CompareSheet venues={all} />
+    </CompareProvider>
   );
 }
