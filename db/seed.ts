@@ -1,8 +1,5 @@
-import { neon } from "@neondatabase/serverless";
-import { drizzle } from "drizzle-orm/neon-http";
+import { db } from "./index";
 import { venues } from "./schema";
-
-const db = drizzle(neon(process.env.DATABASE_URL!));
 
 async function main() {
   await db
@@ -24,6 +21,7 @@ async function main() {
     ])
     .onConflictDoNothing();
   console.log("Seeded.");
+  process.exit(0);
 }
 
 main();
