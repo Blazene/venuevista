@@ -39,7 +39,7 @@ export default async function Home() {
     <CompareProvider>
       <SmoothScroll />
       <Navbar />
-      <main>
+      <main id="main">
         <Hero />
         <Categories />
         <Featured venues={all} />

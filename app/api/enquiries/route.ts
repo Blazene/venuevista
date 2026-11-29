@@ -4,9 +4,9 @@ import { db } from "@/db";
 import { enquiries, venues } from "@/db/schema";
 import { enquirySchema } from "@/lib/validation";
 import { rateLimit } from "@/lib/rate-limit";
+import { EVENT_TYPE_LABELS, type EventType } from "@/lib/constants";
 
 export async function POST(req: Request) {
-  // 1. Rate limit by IP
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
   const rl = rateLimit(ip);
   if (!rl.ok) {
@@ -16,7 +16,6 @@ export async function POST(req: Request) {
     );
   }
 
-  // 2. Parse JSON safely
   let body: unknown;
   try {
     body = await req.json();
@@ -27,7 +26,6 @@ export async function POST(req: Request) {
     );
   }
 
-  // 3. Validate
   const parsed = enquirySchema.safeParse(body);
   if (!parsed.success) {
     const errors: Record<string, string> = {};
@@ -43,20 +41,23 @@ export async function POST(req: Request) {
 
   const { website, ...data } = parsed.data;
 
-  // 4. Honeypot: pretend success so bots learn nothing
   if (website) {
     return NextResponse.json({ success: true, id: "ok" }, { status: 201 });
   }
 
   try {
-    // 5. Make sure the venue exists
-    const venue = await db
-      .select({ id: venues.id, name: venues.name })
+    const [venue] = await db
+      .select({
+        id: venues.id,
+        name: venues.name,
+        eventTypes: venues.eventTypes,
+        capacityMax: venues.capacityMax,
+      })
       .from(venues)
       .where(eq(venues.id, data.venueId))
       .limit(1);
 
-    if (venue.length === 0) {
+    if (!venue) {
       return NextResponse.json(
         {
           success: false,
@@ -67,7 +68,33 @@ export async function POST(req: Request) {
       );
     }
 
-    // 6. Insert
+    const errors: Record<string, string> = {};
+
+    if (!venue.eventTypes.includes(data.eventType)) {
+      errors.eventType =
+        venue.name +
+        " hosts: " +
+        venue.eventTypes
+          .map((t) => EVENT_TYPE_LABELS[t as EventType] ?? t)
+          .join(", ");
+    }
+
+    if (data.guestCount > venue.capacityMax) {
+      errors.guestCount =
+        venue.name + " hosts up to " + venue.capacityMax + " guests";
+    }
+
+    if (Object.keys(errors).length > 0) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "This venue cannot accommodate that request.",
+          errors,
+        },
+        { status: 400 }
+      );
+    }
+
     const [row] = await db
       .insert(enquiries)
       .values({
@@ -83,7 +110,7 @@ export async function POST(req: Request) {
       .returning({ id: enquiries.id });
 
     return NextResponse.json(
-      { success: true, id: row.id, venueName: venue[0].name },
+      { success: true, id: row.id, venueName: venue.name },
       { status: 201 }
     );
   } catch (err) {

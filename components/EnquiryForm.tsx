@@ -83,9 +83,7 @@ export default function EnquiryForm({
     },
   });
 
-  const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000)
-    .toISOString()
-    .slice(0, 10);
+  const today = new Date().toLocaleDateString("en-CA");
 
   const input =
     "w-full rounded-xl border px-4 py-3 text-sm outline-none transition-colors " +
@@ -284,6 +282,7 @@ export default function EnquiryForm({
               id="enq-date"
               type="date"
               min={today}
+              suppressHydrationWarning
               aria-invalid={!!errors.eventDate}
               className={input + (dark ? " [color-scheme:dark]" : "")}
               {...register("eventDate")}
