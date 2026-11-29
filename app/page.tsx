@@ -8,6 +8,7 @@ import Hero from "@/components/Hero";
 import Categories from "@/components/Categories";
 import Featured from "@/components/Featured";
 import Explore from "@/components/Explore";
+import VenueDrawer from "@/components/VenueDrawer";
 
 export const dynamic = "force-dynamic";
 
@@ -48,6 +49,7 @@ export default async function Home() {
         <Soon id="how" title="How it works" />
         <Soon id="enquire" title="Enquire" />
       </main>
+      <VenueDrawer venues={all} />
     </>
   );
 }
