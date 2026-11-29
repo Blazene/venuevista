@@ -1,26 +1,19 @@
+import { eq } from "drizzle-orm";
 import { db } from "./index";
-import { venues } from "./schema";
+import { venues, enquiries } from "./schema";
+import { venueSeed } from "./venues-data";
 
 async function main() {
-  await db
-    .insert(venues)
-    .values([
-      {
-        id: "test-garden-estate",
-        name: "Test Garden Estate",
-        city: "Pune",
-        description: "Temporary test venue.",
-        eventTypes: ["wedding", "private-party"],
-        capacityMin: 50,
-        capacityMax: 500,
-        pricePerDay: 250000,
-        amenities: ["Parking", "Catering"],
-        images: [],
-        featured: true,
-      },
-    ])
-    .onConflictDoNothing();
-  console.log("Seeded.");
+  await db.delete(enquiries).where(eq(enquiries.venueId, "test-garden-estate"));
+  await db.delete(venues).where(eq(venues.id, "test-garden-estate"));
+
+  for (const v of venueSeed) {
+    await db
+      .insert(venues)
+      .values(v)
+      .onConflictDoUpdate({ target: venues.id, set: v });
+  }
+  console.log("Seeded " + venueSeed.length + " venues.");
   process.exit(0);
 }
 

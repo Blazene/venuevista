@@ -1,0 +1,33 @@
+{
+  "jagmandir-haveli": [
+    { "src": "https://images.unsplash.com/photo-1549964336-96c968e00d5b", "credit": "Ula Kuźma", "page": "https://unsplash.com/photos/LpBFnmP0A_s" },
+    { "src": "https://images.unsplash.com/photo-1772127822552-ce9ef537bdcf", "credit": "Vidit Goswami", "page": "https://unsplash.com/photos/XGeKyTG6U6A" }
+  ],
+  "azure-sands-resort": [
+    { "src": "https://images.unsplash.com/photo-1647962431451-d0fdaf1cf21c", "credit": "John O'Nelio", "page": "https://unsplash.com/photos/8iq2fLo0KXc" },
+    { "src": "https://images.unsplash.com/photo-1680956987334-f068594ad200", "credit": "Mark Chan", "page": "https://unsplash.com/photos/fjHmkXoaPxk" },
+    { "src": "https://images.unsplash.com/photo-1780821767845-9c0127cc9b7e", "credit": "Marcel L.", "page": "https://unsplash.com/photos/RNP3AupI8bs" }
+  ],
+  "the-grand-crystal": [
+    { "src": "https://images.unsplash.com/photo-1775346098928-cab0ac41b9a2", "credit": "mana5280", "page": "https://unsplash.com/photos/krAQD5gGBSM" },
+    { "src": "https://images.unsplash.com/photo-1780542785051-2e320486c71d", "credit": "Lucas T Photography", "page": "https://unsplash.com/photos/eN1lACiHPfU" },
+    { "src": "https://images.unsplash.com/photo-1697637983407-c9e3fd241249", "credit": "David Beneš", "page": "https://unsplash.com/photos/lQ6pPhkGfTc" }
+  ],
+  "verdant-lawns": [
+    { "src": "https://images.unsplash.com/photo-1770824906466-6254ca2cdc14", "credit": "Osmany M Leyva Aldana", "page": "https://unsplash.com/photos/oTnoWlo_Tdo" },
+    { "src": "https://images.unsplash.com/photo-1562864758-143c0cc8b5a4", "credit": "Brandon Hoogenboom", "page": "https://unsplash.com/photos/W_Oe8RuWM2o" },
+    { "src": "https://images.unsplash.com/photo-1738025277281-582526f674c4", "credit": "Jen Vazquez", "page": "https://unsplash.com/photos/4AX70fujoxg" }
+  ],
+  "skyline-terrace": [
+    { "src": "https://images.unsplash.com/photo-1780821767845-9c0127cc9b7e", "credit": "Marcel L. (TEMPORARY, replace)", "page": "https://unsplash.com/photos/RNP3AupI8bs" }
+  ],
+  "summit-conference-centre": [
+    { "src": "https://images.unsplash.com/photo-1773828755374-0ee802d9f44b", "credit": "Marwen Larafa", "page": "https://unsplash.com/photos/_96edJ8IVC4" },
+    { "src": "https://images.unsplash.com/photo-1771911644758-cd625f3bc7da", "credit": "ARTO SURAJ", "page": "https://unsplash.com/photos/NwWVvPDlC2I" },
+    { "src": "https://images.unsplash.com/photo-1531058020387-3be344556be6", "credit": "Jakob Dalbjörn", "page": "https://unsplash.com/photos/cuKJre3nyYc" }
+  ],
+  "misty-shores-resort": [
+    { "src": "https://images.unsplash.com/photo-1766483679308-d39bd11e796d", "credit": "Lens Fables", "page": "https://unsplash.com/photos/jyw3e3plqTc" },
+    { "src": "https://images.unsplash.com/photo-1618988196867-bcbb4ca5bd2a", "credit": "Kuno Schweizer", "page": "https://unsplash.com/photos/q1ADvM2DUSU" }
+  ]
+}
