@@ -1,5 +1,6 @@
 {
   "jagmandir-haveli": [
+    { "src": "https://images.unsplash.com/photo-1615836245337-f5b9b2303f10", "credit": "Unsplash photographer", "page": "" },
     { "src": "https://images.unsplash.com/photo-1549964336-96c968e00d5b", "credit": "Ula Kuźma", "page": "https://unsplash.com/photos/LpBFnmP0A_s" },
     { "src": "https://images.unsplash.com/photo-1772127822552-ce9ef537bdcf", "credit": "Vidit Goswami", "page": "https://unsplash.com/photos/XGeKyTG6U6A" }
   ],
@@ -19,7 +20,9 @@
     { "src": "https://images.unsplash.com/photo-1738025277281-582526f674c4", "credit": "Jen Vazquez", "page": "https://unsplash.com/photos/4AX70fujoxg" }
   ],
   "skyline-terrace": [
-    { "src": "https://images.unsplash.com/photo-1780821767845-9c0127cc9b7e", "credit": "Marcel L. (TEMPORARY, replace)", "page": "https://unsplash.com/photos/RNP3AupI8bs" }
+    { "src": "https://images.unsplash.com/photo-1730119593666-9fa122a3927c", "credit": "Unsplash photographer", "page": "" },
+    { "src": "https://images.unsplash.com/photo-1633734605314-ca42706d2e8c", "credit": "Unsplash photographer", "page": "" },
+    { "src": "https://images.unsplash.com/photo-1785129495552-d0d0ce25212b", "credit": "Unsplash photographer", "page": "" }
   ],
   "summit-conference-centre": [
     { "src": "https://images.unsplash.com/photo-1773828755374-0ee802d9f44b", "credit": "Marwen Larafa", "page": "https://unsplash.com/photos/_96edJ8IVC4" },
@@ -28,6 +31,7 @@
   ],
   "misty-shores-resort": [
     { "src": "https://images.unsplash.com/photo-1766483679308-d39bd11e796d", "credit": "Lens Fables", "page": "https://unsplash.com/photos/jyw3e3plqTc" },
-    { "src": "https://images.unsplash.com/photo-1618988196867-bcbb4ca5bd2a", "credit": "Kuno Schweizer", "page": "https://unsplash.com/photos/q1ADvM2DUSU" }
+    { "src": "https://images.unsplash.com/photo-1618988196867-bcbb4ca5bd2a", "credit": "Kuno Schweizer", "page": "https://unsplash.com/photos/q1ADvM2DUSU" },
+    { "src": "https://images.unsplash.com/photo-1792782418316-bda77f3b2c41", "credit": "Unsplash photographer", "page": "" }
   ]
 }

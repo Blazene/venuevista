@@ -1,34 +1,53 @@
-const swatches = [
-  ["paper", "bg-paper"], ["sand", "bg-sand"], ["ink", "bg-ink"],
-  ["stone", "bg-stone"], ["line", "bg-line"], ["brass", "bg-brass"], ["forest", "bg-forest"],
-];
+import { asc, desc } from "drizzle-orm";
+import { db } from "@/db";
+import { venues } from "@/db/schema";
+import type { Venue } from "@/db/schema";
+import Navbar from "@/components/Navbar";
+import SmoothScroll from "@/components/SmoothScroll";
+import Hero from "@/components/Hero";
+import Categories from "@/components/Categories";
+import Featured from "@/components/Featured";
+import Explore from "@/components/Explore";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+function Soon({ id, title }: { id: string; title: string }) {
   return (
-    <main className="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-36">
-      <p className="eyebrow">Design system check</p>
-      <h1 className="mt-4 font-display text-6xl font-light leading-[0.95] tracking-tight md:text-8xl">
-        Find the place where <em className="text-brass">it happens.</em>
-      </h1>
-      <p className="mt-8 max-w-xl text-base leading-relaxed text-stone md:text-lg">
-        Fraunces for headings, Manrope for body. Ivory paper, ink text, one brass accent.
-      </p>
-      <div className="mt-10 flex gap-3">
-        <button className="rounded-full bg-ink px-7 py-3 text-sm font-semibold text-paper transition hover:bg-brass">
-          Explore venues
-        </button>
-        <button className="rounded-full border border-line px-7 py-3 text-sm font-semibold transition hover:border-ink">
-          How it works
-        </button>
-      </div>
-      <div className="mt-16 grid grid-cols-3 gap-4 md:grid-cols-7">
-        {swatches.map(([name, cls]) => (
-          <div key={name}>
-            <div className={`${cls} h-20 rounded-[1.25rem] border border-line`} />
-            <p className="mt-2 text-xs text-stone">{name}</p>
-          </div>
-        ))}
-      </div>
-    </main>
+    <section id={id} className="bg-paper py-36 text-center">
+      <p className="eyebrow">Coming next</p>
+      <h2 className="mt-4 font-display text-4xl font-light">{title}</h2>
+    </section>
+  );
+}
+
+async function getVenues(): Promise<Venue[]> {
+  try {
+    return await db
+      .select()
+      .from(venues)
+      .orderBy(desc(venues.featured), asc(venues.pricePerDay));
+  } catch (err) {
+    console.error("[home] could not load venues", err);
+    return [];
+  }
+}
+
+export default async function Home() {
+  const all = await getVenues();
+
+  return (
+    <>
+      <SmoothScroll />
+      <Navbar />
+      <main>
+        <Hero />
+        <Categories />
+        <Featured venues={all} />
+        <Explore venues={all} />
+        <Soon id="pricing" title="Pricing" />
+        <Soon id="how" title="How it works" />
+        <Soon id="enquire" title="Enquire" />
+      </main>
+    </>
   );
 }

@@ -1,20 +1,7 @@
 import { z } from "zod";
+import { EVENT_TYPES } from "./constants";
 
-export const EVENT_TYPES = [
-  "wedding",
-  "corporate",
-  "private-party",
-  "banquet",
-  "outdoor",
-] as const;
-
-export const EVENT_TYPE_LABELS: Record<(typeof EVENT_TYPES)[number], string> = {
-  wedding: "Wedding",
-  corporate: "Corporate event",
-  "private-party": "Private party",
-  banquet: "Banquet",
-  outdoor: "Outdoor / lawn",
-};
+export { EVENT_TYPES, EVENT_TYPE_LABELS } from "./constants";
 
 const todayISO = () => new Date().toISOString().slice(0, 10);
 
@@ -47,7 +34,6 @@ export const enquirySchema = z.object({
     .min(10, "Minimum 10 guests")
     .max(5000, "Maximum 5000 guests"),
   message: z.string().trim().max(1000, "Keep it under 1000 characters").optional(),
-  // Honeypot: real users never see or fill this field
   website: z.string().max(0).optional(),
 });
 
