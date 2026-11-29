@@ -56,7 +56,9 @@ export default function Explore({ venues }: { venues: Venue[] }) {
         guests: d.guests
           ? Math.min(Math.max(Math.round(d.guests / 10) * 10, 10), MAX_GUESTS)
           : 0,
-        budget: MAX_BUDGET,
+        budget: d.maxBudget
+          ? Math.min(Math.max(d.maxBudget, MIN_BUDGET), MAX_BUDGET)
+          : MAX_BUDGET,
       });
     };
     window.addEventListener("vv:filter", handler);

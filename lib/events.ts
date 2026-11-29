@@ -4,6 +4,7 @@ export type ExploreFilter = {
   eventType?: string;
   guests?: number;
   city?: string;
+  maxBudget?: number;
 };
 
 export function applyExploreFilter(filter: ExploreFilter) {
